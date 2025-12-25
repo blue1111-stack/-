@@ -1,0 +1,58 @@
+
+/* --- CSS 部分：定义视觉风格 --- */
+
+:root {
+  --color-paper: #FDF6E3;
+  --color-ink: #1A1A1A;
+  --color-seal: #B22222;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: 'Noto Serif SC', serif; /* 衬线体增强历史感 */
+}
+
+/* 纸张纹理背景 */
+.paper-texture {
+  background-image: url('https://www.transparenttextures.com/patterns/old-mathematics.png');
+  background-attachment: fixed;
+}
+
+/* 占位图矩形框样式 */
+.placeholder-box {
+  background-color: rgba(26, 26, 26, 0.05);
+  border: 2px dashed rgba(26, 26, 26, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(26, 26, 26, 0.4);
+  transition: all 0.3s ease;
+}
+
+.placeholder-box:hover {
+  border-color: var(--color-seal);
+  color: var(--color-seal);
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-seal);
+}
+
+/* 章节间的烧焦边缘感 (利用阴影模拟) */
+.section-divider {
+  position: relative;
+  box-shadow: 0 -20px 50px -20px rgba(0,0,0,0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大公报：笔墨与国运</title>
+    <!-- 引入谷歌衬线字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://esm.sh/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: '#FDF6E3',
+              ink: '#1A1A1A',
+              sealRed: '#B22222',
+            },
+            fontFamily: {
+              serif: ['Noto Serif SC', 'serif'],
+              brush: ['Zhi Mang Xing', 'cursive'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* 纸张纹理背景 */
+      .paper-texture {
+        background-image: url('https://www.transparenttextures.com/patterns/old-mathematics.png');
+        background-attachment: fixed;
+      }
+      /* 自定义滚动条 */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #FDF6E3;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #B22222;
+      }
+      .ink-bleed {
+        filter: url(#ink-filter);
+      }
+      /* Leaflet 样式修正 */
+      .leaflet-container {
+        font-family: 'Noto Serif SC', serif;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "framer-motion": "https://esm.sh/framer-motion@^12.23.26",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "leaflet": "https://esm.sh/leaflet@1.9.4",
+    "react-leaflet": "https://esm.sh/react-leaflet@4.2.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <!-- SVG 滤镜用于水墨晕染效果 -->
+    <svg style="display: none;">
+      <defs>
+        <filter id="ink-filter">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" />
+        </filter>
+      </defs>
+    </svg>
+    <div id="root"></div>
+  </body>
+</html>
